@@ -1,0 +1,350 @@
+{%- liquid
+  assign hiw       = metaobjects.how_it_works["how-it-works"]
+  assign title     = hiw.title.value     | default: 'How it works'
+  assign cta_label = hiw.cta_label.value | default: 'Get Dinner Sorted'
+  assign cta_url   = hiw.cta_url.value   | default: '#order'
+-%}
+
+<section class="hiw-section">
+  <div class="hiw-inner">
+
+    {%- if title != blank -%}
+      <h2 class="hiw-title">{{ title }}</h2>
+    {%- endif -%}
+
+    <div class="hiw-list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign step_icon  = block.settings.icon
+          assign step_title = block.settings.title
+          assign step_desc  = block.settings.description
+          assign step_num   = forloop.index
+        -%}
+        <div class="hiw-step" {{ block.shopify_attributes }}>
+
+          <span class="hiw-step-number">0{{ step_num }}</span>
+
+          <div class="hiw-step-content">
+            {%- if step_icon != blank -%}
+              <div class="hiw-icon-wrap">
+                {{
+                  step_icon
+                  | image_url: width: 96
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '48, 96',
+                    sizes: '72px',
+                    alt: step_title,
+                    class: 'hiw-icon'
+                }}
+              </div>
+            {%- endif -%}
+            {%- if step_title != blank -%}
+              <h3 class="hiw-step-title">{{ step_title }}</h3>
+            {%- endif -%}
+            {%- if step_desc != blank -%}
+              <p class="hiw-step-desc">{{ step_desc }}</p>
+            {%- endif -%}
+          </div>
+
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if cta_label != blank -%}
+      <div class="hiw-cta">
+        <a href="{{ cta_url }}" class="hiw-btn">{{ cta_label }}</a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<style>
+  .hiw-section {
+    background-color: {{ section.settings.background_color }};
+    padding: {{ section.settings.section_padding }}px 28px;
+  }
+
+  .hiw-inner {
+    max-width: 1150px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hiw-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-weight: 600;
+    color: {{ section.settings.title_color }};
+    margin: 0 0 48px;
+  }
+
+  /* Grid of cards */
+  .hiw-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* Each card */
+  .hiw-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 16px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Number — top left of card */
+  .hiw-step-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: {{ section.settings.number_bg_color }};
+    color: {{ section.settings.number_text_color }};
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Content — icon, title, desc centered */
+  .hiw-step-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .hiw-icon-wrap {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hiw-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .hiw-step-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: {{ section.settings.step_title_color }};
+    margin: 0;
+  }
+
+  .hiw-step-desc {
+    font-size: 0.5rem;
+    font-weight: 400;
+    color: {{ section.settings.step_desc_color }};
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .hiw-cta {
+    margin-top: 40px;
+  }
+
+  .hiw-btn {
+    background-color: {{ section.settings.btn_color }};
+    color: {{ section.settings.btn_text_color }};
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s ease;
+  }
+
+  .hiw-btn:hover {
+    opacity: 0.85;
+  }
+
+  /* Tablet — 2 columns */
+  @media (max-width: 900px) {
+    .hiw-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Mobile — 2 columns */
+  @media (max-width: 480px) {
+    .hiw-list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .hiw-step {
+      padding: 20px 10px;
+    }
+  }
+
+  /* Very small — single column */
+  @media (max-width: 300px) {
+    .hiw-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "How It Works",
+  "tag": "section",
+  "class": "section-hiw",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section heading",
+      "default": "How it works"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour",
+      "default": "#fdf4ee"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section top & bottom padding",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color",
+      "id": "number_bg_color",
+      "label": "Step number background colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "number_text_color",
+      "label": "Step number text colour",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "step_title_color",
+      "label": "Step title colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "step_desc_color",
+      "label": "Step description colour",
+      "default": "#333333"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Get Dinner Sorted"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "btn_color",
+      "label": "Button background colour",
+      "default": "#d50369"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button text colour",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Step icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Step title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Step description",
+          "default": "<p>Step description</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How It Works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Choose your delivery day",
+            "description": "<p>Wed / Fri</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "We cook & deliver",
+            "description": "<p>One set menu. Four dishes. Two servings</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Heat, Eat & Relax",
+            "description": "<p>Oven to table in 30 or microwave in minutes</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Swap tins",
+            "description": "<p>We collect your tins when we next drop. Pause or skip when you like.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

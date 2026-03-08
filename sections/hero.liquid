@@ -1,0 +1,133 @@
+{%- liquid
+  assign hero    = metaobjects.hero["our-product-is-the-best-product"]
+  assign heading    = hero.title.value             | default: 'Our product is the best products'
+  assign subheading = hero.description.value       | default: 'We deliver fast, secure and free, all orders above $550.'
+  assign cta_label  = hero.cta_label.value         | default: 'Get Dinner Sorted'
+  assign cta_url    = hero.cta_url.value           | default: '#order'
+  assign trust_line = hero.tagline.value           | default: 'Trusted by 1000s of Londoners weekly'
+  assign image      = hero.hero_image.value
+-%}
+
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-content">
+      {%- if heading != blank -%}
+        <h1 class="hero-heading">{{ heading }}</h1>
+      {%- endif -%}
+      {%- if subheading != blank -%}
+        <p class="hero-subheading">{{ subheading }}</p>
+      {%- endif -%}
+      {%- if cta_label != blank -%}
+        <a href="{{ cta_url }}" class="hero-btn">{{ cta_label }}</a>
+      {%- endif -%}
+      {%- if trust_line != blank -%}
+        <p class="hero-trust">{{ trust_line }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="hero-media">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 900
+          | image_tag:
+            loading: 'eager',
+            widths: '400, 600, 900',
+            sizes: '(min-width: 768px) 50vw, 100vw',
+            alt: heading,
+            class: 'hero-image'
+        }}
+      {%- else -%}
+        <div class="hero-image-placeholder"></div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our product is the best products"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>We deliver fast, secure and free, all orders above $550.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Get Dinner Sorted"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    },
+    {
+      "type": "richtext",
+      "id": "trust_line",
+      "label": "Trust line",
+      "default": "<p>Trusted by 1000s of Londoners weekly</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour",
+      "default": "#f5c518"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading colour",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "trust_color",
+      "label": "Trust line colour",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "btn_color",
+      "label": "Button background colour",
+      "default": "#d50369"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button text colour",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %} 

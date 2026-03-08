@@ -1,0 +1,136 @@
+{%- liquid
+  assign faq   = metaobjects.faq["fa-qs"]
+  assign title = faq.title.value | default: 'FAQs'
+-%}
+
+<section class="faq-section">
+  <div class="faq-inner">
+
+    {%- if title != blank -%}
+      <h2 class="faq-title">{{ title }}</h2>
+    {%- endif -%}
+
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        <div class="faq-item{% if forloop.first %} faq-item--open{% endif %}" data-faq {{ block.shopify_attributes }}>
+          <button
+            class="faq-question"
+            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            <span>{{ block.settings.question }}</span>
+            <span class="faq-chevron">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p>{{ block.settings.answer }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function() {
+    var items = document.querySelectorAll('[data-faq]');
+    items.forEach(function(item) {
+      var btn = item.querySelector('.faq-question');
+      btn.addEventListener('click', function() {
+        var isOpen = item.classList.toggle('faq-item--open');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQs",
+  "tag": "section",
+  "class": "section-faqs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section heading",
+      "default": "FAQs"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour",
+      "default": "#fdf4ee"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question text colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer text colour",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Divider line colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question here"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Your answer here</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQs",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "What is it?", "answer": "<p>A weekly delivery of fresh, Indian-inspired dinners – cooked by us, ready for you to heat and eat.</p>" } },
+        { "type": "faq", "settings": { "question": "How does it work?", "answer": "<p>Choose your delivery day, we cook and deliver, then you heat in the oven or microwave in minutes.</p>" } },
+        { "type": "faq", "settings": { "question": "How much is it?", "answer": "<p>Pricing depends on your selected plan. Visit our menu page for current pricing.</p>" } },
+        { "type": "faq", "settings": { "question": "Is this a subscription?", "answer": "<p>Yes, but you can pause or cancel anytime with no fees.</p>" } },
+        { "type": "faq", "settings": { "question": "Are you a takeaway or a meal kit?", "answer": "<p>Neither! We are a ready-to-heat meal service. Everything is fully cooked – just heat and eat.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

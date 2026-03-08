@@ -1,0 +1,183 @@
+{%- liquid
+  assign wlu       = metaobjects.why_love_us["why-youll-love-us"]
+  assign title     = wlu.title.value     | default: "Why you'll love us"
+  assign cta_label = wlu.cta_label.value | default: 'Get Dinner Sorted'
+  assign cta_url   = wlu.cta_url.value   | default: '#order'
+  assign image     = wlu.image.value
+-%}
+
+<section class="wlu-section">
+  <div class="wlu-inner">
+
+    <div class="wlu-content">
+      {%- if title != blank -%}
+        <h2 class="wlu-title">{{ title }}</h2>
+      {%- endif -%}
+
+      <ul class="wlu-list">
+        {%- for block in section.blocks -%}
+          <li class="wlu-item" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              <div class="wlu-icon-wrap">
+                {{
+                  block.settings.icon
+                  | image_url: width: 64
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '32, 64',
+                    sizes: '32px',
+                    alt: block.settings.title,
+                    class: 'wlu-icon'
+                }}
+              </div>
+            {%- endif -%}
+            <div class="wlu-item-text">
+              {%- if block.settings.title != blank -%}
+                <strong class="wlu-item-title">{{ block.settings.title }}</strong>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <p class="wlu-item-desc">{{ block.settings.description }}</p>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if cta_label != blank -%}
+        <a href="{{ cta_url }}" class="wlu-btn">{{ cta_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="wlu-media">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 800
+          | image_tag:
+            loading: 'lazy',
+            widths: '400, 600, 800',
+            sizes: '(min-width: 768px) 45vw, 100vw',
+            alt: title,
+            class: 'wlu-image'
+        }}
+      {%- else -%}
+        <div class="wlu-image-placeholder"></div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why You'll Love Us",
+  "tag": "section",
+  "class": "section-wlu",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section heading",
+      "default": "Why you'll love us"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Side image"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Get Dinner Sorted"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour",
+      "default": "#fdf4ee"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "item_title_color",
+      "label": "Benefit title colour",
+      "default": "#087c20"
+    },
+    {
+      "type": "color",
+      "id": "item_desc_color",
+      "label": "Benefit description colour",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_color",
+      "label": "Button background colour",
+      "default": "#d50369"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button text colour",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Benefit title",
+          "default": "Benefit title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Benefit description",
+          "default": "<p>Benefit description</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why You'll Love Us",
+      "blocks": [
+        { "type": "benefit", "settings": { "title": "Flavour-first", "description": "<p>All curries made in house in small batches using house made spice blends – zero shortcuts.</p>" } },
+        { "type": "benefit", "settings": { "title": "Lighter & fresher", "description": "<p>Comforting modern Indian dishes designed for weeknights – no curry shame.</p>" } },
+        { "type": "benefit", "settings": { "title": "Dinner, sorted", "description": "<p>One weekly menu – zero faff & ready when you are. Add sides whenever you want.</p>" } },
+        { "type": "benefit", "settings": { "title": "Feel-good choices", "description": "<p>Reusable tins with everything cooked to order so there's zero waste.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
