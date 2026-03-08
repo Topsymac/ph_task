@@ -1,0 +1,18 @@
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background .2s;
+}
+.btn--primary {
+  background: #c0392b;
+  color: #fff;
+}
+.btn--primary:hover {
+  background: #a93226;
+}

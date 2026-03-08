@@ -1,0 +1,155 @@
+{%- liquid
+  assign ns        = 'how_it_works'
+  assign title     = page.metafields[ns]['title']     | default: 'How it works'
+  assign cta_label = page.metafields[ns]['cta_label'] | default: 'Get Dinner Sorted'
+  assign cta_url   = page.metafields[ns]['cta_url']   | default: '#order'
+  assign steps     = page.metafields[ns]['steps'].value
+-%}
+
+<section class="hiw-section">
+  <div class="hiw-inner">
+    <h2 class="hiw-title">{{ title }}</h2>
+
+    <div class="hiw-grid">
+      {%- for step in steps -%}
+        <div class="hiw-step">
+          <span class="hiw-step-number">0{{ forloop.index }}</span>
+          <div class="hiw-step-details">
+            {%- if step.icon != blank -%}
+              {%- # theme-check-disable RemoteAsset -%}
+              <img src="{{ step.icon }}" alt="" class="hiw-icon" width="48" height="48" loading="lazy">
+              {%- # theme-check-enable RemoteAsset -%}
+            {%- endif -%}
+            <h3 class="hiw-step-title">{{ step.title | default: 'Step' }}</h3>
+            <p class="hiw-step-desc">{{ step.description }}</p>
+          </div>
+        </div>
+      {%- else -%}
+        {%- assign defaults = 'Choose your delivery day|Wed / Fri,We cook & deliver|One set menu. Four dishes. Two servings.,Heat Eat & Relax|Oven to table in 30 min or microwave in minutes.,Swap tips|Pause or skip whenever you like.' | split: ',' -%}
+        {%- for item in defaults -%}
+          {%- assign parts = item | split: '|' -%}
+          <div class="hiw-step">
+            <span class="hiw-step-number">0{{ forloop.index }}</span>
+            <div class="hiw-step-details">
+              <h3 class="hiw-step-title">{{ parts[0] }}</h3>
+              <p class="hiw-step-desc">{{ parts[1] }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="hiw-cta">
+      <a href="{{ cta_url }}" class="hiw-btn">{{ cta_label }}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hiw-section {
+    padding: 64px 28px;
+    background-color: #fdf4ee;
+  }
+
+  .hiw-inner {
+    max-width: 1150px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hiw-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    color: #087c20;
+    margin-bottom: 40px;
+  }
+
+  .hiw-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .hiw-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hiw-step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #087c20;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hiw-step-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hiw-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .hiw-step-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #087c20;
+    margin: 0;
+  }
+
+  .hiw-step-desc {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #000;
+    text-align: center;
+    margin: 0;
+  }
+
+  .hiw-cta {
+    margin-top: 36px;
+  }
+
+  .hiw-btn {
+    background-color: #d50369;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .hiw-btn:hover {
+    background-color: #e11879;
+  }
+
+  @media (max-width: 767px) {
+    .hiw-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "How It Works",
+  "tag": "section",
+  "class": "section-hiw"
+}
+{% endschema %}

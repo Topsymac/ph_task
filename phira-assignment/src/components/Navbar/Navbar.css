@@ -1,0 +1,114 @@
+.nav {
+  background-color: #fdf4ee;
+  padding: 14px 148px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Desktop: nav links centered */
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav nav a {
+  font-size: 0.95rem;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav nav a:hover {
+  color: #d50369;
+}
+
+/* Right side: Order button + icons */
+.orderNav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+/* Hamburger — hidden on desktop */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+/* Mobile dropdown — hidden by default */
+.mobileMenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background-color: #fdf4ee;
+}
+
+.mobileMenuOpen {
+  max-height: 300px;
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 20px;
+  gap: 0;
+  border-top: 1px solid #e0d4c8;
+}
+
+.mobileNav a {
+  font-size: 1rem;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 14px 0;
+  border-bottom: 1px solid #e0d4c8;
+  transition: color 0.2s ease;
+}
+
+.mobileNav a:last-child {
+  border-bottom: none;
+}
+
+.mobileNav a:hover {
+  color: #c0392b;
+}
+
+/* Mobile */
+@media (max-width: 968px) {
+  .nav nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  /* Hide user icon on mobile */
+  .userIcon {
+    display: none;
+  }
+
+  .nav {
+    padding: 12px 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+}

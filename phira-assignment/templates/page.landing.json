@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "navbar": {
+      "type": "navbar",
+      "settings": {}
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "how-it-works": {
+      "type": "how-it-works",
+      "settings": {}
+    },
+    "why-love-us": {
+      "type": "why-love-us",
+      "settings": {}
+    },
+    "faqs": {
+      "type": "faqs",
+      "settings": {}
+    }
+  },
+  "order": [
+    "navbar",
+    "hero",
+    "how-it-works",
+    "why-love-us",
+    "faqs"
+  ]
+}

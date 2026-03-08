@@ -1,0 +1,165 @@
+{%- liquid
+  assign ns    = 'faqs'
+  assign title = page.metafields[ns]['title'] | default: 'FAQs'
+  assign faqs  = page.metafields[ns]['items'].value
+-%}
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <h2 class="faq-title">{{ title }}</h2>
+
+    <div class="faq-list">
+      {%- for faq in faqs -%}
+        <div class="faq-item{% if forloop.first %} faq-item--open{% endif %}" data-faq>
+          <button
+            class="faq-question"
+            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            <span>{{ faq.question }}</span>
+            <span class="faq-chevron">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087c20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="faq-item faq-item--open" data-faq>
+          <button class="faq-question" aria-expanded="true">
+            <span>What is it?</span>
+            <span class="faq-chevron"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087c20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>A weekly delivery of fresh, Indian-inspired dinners – cooked by us, ready for you to heat and eat.</p></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-question" aria-expanded="false">
+            <span>How does it work?</span>
+            <span class="faq-chevron"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087c20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Choose your delivery day, we cook and deliver, then you heat in the oven or microwave in minutes.</p></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-question" aria-expanded="false">
+            <span>How much is it?</span>
+            <span class="faq-chevron"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087c20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Pricing depends on your selected plan. Visit our menu page for current pricing.</p></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-question" aria-expanded="false">
+            <span>Is this a subscription?</span>
+            <span class="faq-chevron"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087c20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Yes, but you can pause or cancel anytime with no fees.</p></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-question" aria-expanded="false">
+            <span>Are you a takeaway or a meal kit?</span>
+            <span class="faq-chevron"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087c20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Neither! We are a ready-to-heat meal service. Everything is fully cooked – just heat and eat.</p></div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    background-color: #fdf4ee;
+    padding: 64px 20px;
+  }
+
+  .faq-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .faq-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    color: #087c20;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .faq-item {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #087c20;
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #087c20;
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    transition: transform 0.25s ease;
+  }
+
+  .faq-item--open .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .faq-item--open .faq-answer {
+    max-height: 300px;
+  }
+
+  .faq-answer p {
+    padding-bottom: 18px;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+  }
+</style>
+
+<script>
+  (function() {
+    var items = document.querySelectorAll('[data-faq]');
+    items.forEach(function(item) {
+      var btn = item.querySelector('.faq-question');
+      btn.addEventListener('click', function() {
+        var isOpen = item.classList.toggle('faq-item--open');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQs",
+  "tag": "section",
+  "class": "section-faqs"
+}
+{% endschema %}
