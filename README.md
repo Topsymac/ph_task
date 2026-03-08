@@ -19,9 +19,8 @@ Metaobjects and the theme customiser.
 8. [How Content is Read in Liquid](#how-content-is-read-in-liquid)
 9. [Shared Button Styles](#shared-button-styles)
 10. [Template](#template)
-11. [Header Customisation](#header-customisation)
-12. [Theme Check](#theme-check)
-13. [React Preview](#react-preview)
+11. [Theme Check](#theme-check)
+12. [React Preview](#react-preview)
 
 ---
 
